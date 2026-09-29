@@ -3,185 +3,353 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Interactive Disease Diagnosis</title>
+<title>NirogSetu - AI Interactive Disease Diagnosis</title>
+
+<!-- Google Font: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- SVG Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d9488' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E">
 
 <style>
+    :root {
+        --ns-bg: #f8fafc;
+        --ns-surface: #ffffff;
+        --ns-surface-subtle: #f1f5f9;
+        --ns-border: #1e293b;
+        --ns-border-width: 2px;
+        --ns-radius: 10px;
+        --ns-radius-sm: 6px;
+        --ns-shadow-sm: 2px 2px 0px #1e293b;
+        --ns-shadow-md: 3px 3px 0px #1e293b;
+        --ns-shadow-lg: 5px 5px 0px #1e293b;
+        --ns-shadow-hover: 4px 4px 0px #1e293b;
+        --ns-shadow-active: 1px 1px 0px #1e293b;
+        --ns-primary: #0d9488;
+        --ns-primary-hover: #0f766e;
+        --ns-secondary: #059669;
+        --ns-secondary-hover: #047857;
+        --ns-text: #0f172a;
+        --ns-text-muted: #64748b;
+        --ns-accent: #0284c7;
+        --ns-accent-light: #e0f2fe;
+        --ns-danger: #dc2626;
+        --ns-danger-light: #fef2f2;
+        --ns-success: #16a34a;
+        --ns-success-light: #f0fdf4;
+        --ns-warning: #d97706;
+        --ns-warning-light: #fffbeb;
+        --ns-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --ns-transition: all 150ms ease-in-out;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
     body {
-        font-family: 'Segoe UI', sans-serif;
-        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        font-family: var(--ns-font-sans);
+        background-color: var(--ns-bg);
+        color: var(--ns-text);
         margin: 0;
-        padding: 0;
+        padding: 24px 16px;
+        line-height: 1.5;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .brand-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .brand-logo {
+        width: 42px;
+        height: 42px;
+        background: var(--ns-primary);
+        border: var(--ns-border-width) solid var(--ns-border);
+        border-radius: var(--ns-radius-sm);
+        box-shadow: var(--ns-shadow-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
         color: white;
     }
 
+    .brand-title {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ns-text);
+        margin: 0;
+    }
+
+    .brand-title span {
+        color: var(--ns-primary);
+    }
+
     .container {
-        max-width: 850px;
-        margin: 60px auto;
-        background: rgba(255,255,255,0.08);
-        backdrop-filter: blur(10px);
-        padding: 40px;
-        border-radius: 15px;
-        box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        max-width: 800px;
+        width: 100%;
+        background: var(--ns-surface);
+        padding: 36px;
+        border-radius: var(--ns-radius);
+        border: var(--ns-border-width) solid var(--ns-border);
+        box-shadow: var(--ns-shadow-lg);
     }
 
     h1 {
         text-align: center;
-        margin-bottom: 10px;
+        margin: 0 0 10px 0;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--ns-text);
+        letter-spacing: -0.02em;
     }
 
     p.subtitle {
         text-align: center;
-        opacity: 0.8;
-        margin-bottom: 30px;
+        color: var(--ns-text-muted);
+        margin: 0 0 32px 0;
+        font-size: 15px;
+        font-weight: 500;
     }
 
     /* Language selector */
     .lang-row {
         display: flex;
-        gap: 10px;
-        margin-bottom: 12px;
+        gap: 12px;
+        margin-bottom: 16px;
+        align-items: center;
     }
 
     .lang-row label {
         font-size: 14px;
-        opacity: 0.85;
-        align-self: center;
+        font-weight: 700;
+        color: var(--ns-text);
         white-space: nowrap;
     }
 
     select#langSelect {
         flex: 1;
-        padding: 10px 14px;
+        padding: 12px 16px;
         font-size: 15px;
-        border-radius: 8px;
-        border: none;
-        background: rgba(255,255,255,0.15);
-        color: white;
+        font-family: inherit;
+        font-weight: 600;
+        border-radius: var(--ns-radius-sm);
+        border: var(--ns-border-width) solid var(--ns-border);
+        background-color: var(--ns-surface);
+        color: var(--ns-text);
         cursor: pointer;
+        box-shadow: var(--ns-shadow-sm);
         appearance: none;
         -webkit-appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e293b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
         background-repeat: no-repeat;
-        background-position: right 12px center;
-        padding-right: 35px;
+        background-position: right 14px center;
+        padding-right: 40px;
+        min-height: 44px;
+        transition: var(--ns-transition);
+    }
+
+    select#langSelect:focus {
+        outline: none;
+        border-color: var(--ns-primary);
+        box-shadow: var(--ns-shadow-md);
     }
 
     select#langSelect option {
-        background: #203a43;
-        color: white;
+        background-color: var(--ns-surface);
+        color: var(--ns-text);
+        font-weight: 500;
+    }
+
+    label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ns-text);
+        margin-bottom: 6px;
     }
 
     /* Language badge shown after session starts */
     .lang-badge {
-        display: inline-block;
-        background: rgba(0, 198, 255, 0.25);
-        border: 1px solid rgba(0, 198, 255, 0.5);
-        color: #00c6ff;
-        border-radius: 20px;
-        padding: 3px 12px;
-        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        background-color: var(--ns-accent-light);
+        border: var(--ns-border-width) solid var(--ns-border);
+        color: var(--ns-accent);
+        border-radius: var(--ns-radius-sm);
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
         margin-left: 10px;
-        vertical-align: middle;
+        box-shadow: var(--ns-shadow-sm);
     }
 
     input[type="text"] {
         width: 100%;
-        padding: 14px;
-        font-size: 16px;
-        border-radius: 8px;
-        border: none;
-        margin-top: 10px;
+        padding: 14px 16px;
+        font-size: 15px;
+        font-family: inherit;
+        border-radius: var(--ns-radius-sm);
+        border: var(--ns-border-width) solid var(--ns-border);
+        background-color: var(--ns-surface);
+        margin-top: 4px;
         margin-bottom: 20px;
         box-sizing: border-box;
-        color: #1a1a2e;
+        color: var(--ns-text);
+        box-shadow: var(--ns-shadow-sm);
+        min-height: 44px;
+        transition: var(--ns-transition);
+    }
+
+    input[type="text"]:focus {
+        outline: none;
+        border-color: var(--ns-primary);
+        box-shadow: var(--ns-shadow-md);
     }
 
     button {
-        padding: 12px 25px;
-        border: none;
-        border-radius: 8px;
+        padding: 12px 24px;
+        border: var(--ns-border-width) solid var(--ns-border);
+        border-radius: var(--ns-radius-sm);
         cursor: pointer;
         font-size: 15px;
-        transition: 0.3s;
+        font-family: inherit;
+        font-weight: 700;
+        box-shadow: var(--ns-shadow-md);
+        transition: var(--ns-transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+    }
+
+    button:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: var(--ns-shadow-hover);
+    }
+
+    button:active {
+        transform: translate(2px, 2px);
+        box-shadow: var(--ns-shadow-active);
     }
 
     .primary {
-        background: #00c6ff;
-        color: black;
-        font-weight: bold;
+        background-color: var(--ns-primary);
+        color: white;
     }
 
-    .primary:hover { background: #00aaff; }
+    .primary:hover {
+        background-color: var(--ns-primary-hover);
+    }
 
     .yes {
-        background: #28a745;
+        background-color: var(--ns-secondary);
         color: white;
-        margin-right: 10px;
+        margin-right: 12px;
     }
 
-    .no { background: #dc3545; color: white; }
+    .yes:hover {
+        background-color: var(--ns-secondary-hover);
+    }
+
+    .no {
+        background-color: var(--ns-danger);
+        color: white;
+    }
+
+    .no:hover {
+        background-color: #b91c1c;
+    }
 
     .add-btn {
-        background: #7c3aed;
+        background-color: var(--ns-accent);
         color: white;
-        font-weight: bold;
     }
 
-    .add-btn:hover { background: #6d28d9; }
+    .add-btn:hover {
+        background-color: #0369a1;
+    }
 
     .predictions {
-        margin-top: 25px;
+        margin-top: 24px;
         padding: 20px;
-        background: rgba(255,255,255,0.1);
-        border-radius: 10px;
+        background-color: var(--ns-surface-subtle);
+        border: var(--ns-border-width) solid var(--ns-border);
+        border-radius: var(--ns-radius-sm);
+        box-shadow: var(--ns-shadow-sm);
     }
 
     .predictions-header {
         display: flex;
         align-items: center;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
     }
 
     .predictions-header h3 {
         margin: 0;
-        font-size: 15px;
-        opacity: 0.85;
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--ns-text);
     }
 
     .prediction-item {
-        padding: 10px;
-        margin-bottom: 8px;
-        background: rgba(255,255,255,0.15);
-        border-radius: 6px;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        background-color: var(--ns-surface);
+        border: var(--ns-border-width) solid var(--ns-border);
+        border-radius: var(--ns-radius-sm);
+        box-shadow: var(--ns-shadow-sm);
+    }
+
+    .prediction-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .prediction-item strong {
+        color: var(--ns-text);
+        font-size: 15px;
     }
 
     .question-box {
-        margin-top: 30px;
-        padding: 20px;
-        background: rgba(255,255,255,0.1);
-        border-radius: 10px;
+        margin-top: 24px;
+        padding: 24px;
+        background-color: var(--ns-warning-light);
+        border: var(--ns-border-width) solid var(--ns-border);
+        border-radius: var(--ns-radius-sm);
+        box-shadow: var(--ns-shadow-md);
         font-size: 18px;
+        font-weight: 600;
     }
 
-    /* Add More Symptoms panel */
     .add-text-panel {
-        margin-top: 25px;
+        margin-top: 24px;
         padding: 20px;
-        background: rgba(124, 58, 237, 0.2);
-        border: 1px solid rgba(124, 58, 237, 0.5);
-        border-radius: 10px;
+        background-color: var(--ns-accent-light);
+        border: var(--ns-border-width) solid var(--ns-border);
+        border-radius: var(--ns-radius-sm);
+        box-shadow: var(--ns-shadow-sm);
     }
 
     .add-text-panel h4 {
-        margin: 0 0 10px 0;
+        margin: 0 0 12px 0;
         font-size: 15px;
-        opacity: 0.9;
-        letter-spacing: 0.03em;
+        font-weight: 700;
+        color: var(--ns-text);
     }
 
     .add-text-panel .row {
         display: flex;
-        gap: 10px;
+        gap: 12px;
         align-items: flex-start;
     }
 
@@ -196,45 +364,113 @@
     }
 
     .added-notice {
-        margin-top: 8px;
+        margin-top: 10px;
         font-size: 13px;
-        opacity: 0.8;
+        font-weight: 600;
+        color: var(--ns-text-muted);
         min-height: 18px;
     }
 
     .loading {
         text-align: center;
-        margin-top: 20px;
-        opacity: 0.8;
+        margin-top: 24px;
+        padding: 16px;
+        font-weight: 700;
+        color: var(--ns-primary);
+        background: var(--ns-surface-subtle);
+        border: var(--ns-border-width) solid var(--ns-border);
+        border-radius: var(--ns-radius-sm);
+        box-shadow: var(--ns-shadow-sm);
     }
 
     .complete-box {
-        margin-top: 30px;
-        padding: 20px;
-        background: rgba(40,167,69,0.2);
-        border-radius: 10px;
+        margin-top: 24px;
+        padding: 24px;
+        background-color: var(--ns-success-light);
+        border: var(--ns-border-width) solid var(--ns-border);
+        border-radius: var(--ns-radius-sm);
+        box-shadow: var(--ns-shadow-md);
+    }
+
+    .complete-box h3 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        color: var(--ns-text);
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .complete-box p {
+        margin: 6px 0;
+        font-weight: 500;
     }
 
     .error {
         margin-top: 20px;
-        color: #ffcccc;
+        padding: 14px 16px;
+        background-color: var(--ns-danger-light);
+        border: var(--ns-border-width) solid var(--ns-border);
+        border-radius: var(--ns-radius-sm);
+        color: var(--ns-danger);
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .error:empty {
+        display: none;
+    }
+
+    footer {
+        margin-top: 32px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ns-text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, ::before, ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            padding: 20px;
+        }
+        .add-text-panel .row {
+            flex-direction: column;
+        }
+        .add-text-panel button {
+            width: 100%;
+        }
     }
 </style>
 </head>
 
 <body>
 
+<div class="brand-header">
+    <div class="brand-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+    </div>
+    <h2 class="brand-title">Nirog<span>Setu</span></h2>
+</div>
+
 <div class="container">
 
     <h1>AI Interactive Diagnosis</h1>
-    <p class="subtitle">Describe your symptoms in plain text — the system will ask follow-up questions like a real doctor.</p>
+    <p class="subtitle">Describe your symptoms in plain text - the system will ask follow-up questions like a real doctor.</p>
 
     <!-- Step 1: language + free-text entry -->
     <div id="step1">
 
         <!-- Language selector -->
         <div class="lang-row">
-            <label>Language:</label>
+            <label for="langSelect">Language:</label>
             <select id="langSelect">
                 <option value="">Auto-detect</option>
                 <option value="en">English</option>
@@ -243,7 +479,7 @@
             </select>
         </div>
 
-        <label>Describe your symptoms:</label>
+        <label for="symptomsInput">Describe your symptoms:</label>
         <input type="text" id="symptomsInput"
                placeholder="e.g. I have fever, headache and I feel like vomiting  /  मुझे बुखार और सिरदर्द है  /  ਮੈਨੂੰ ਬੁਖਾਰ ਹੈ">
         <button class="primary" onclick="startDiagnosis()">Start Diagnosis</button>
@@ -267,7 +503,7 @@
 
         <!-- Add More Symptoms panel -->
         <div class="add-text-panel" id="addTextPanel">
-            <h4>➕ Add More Symptoms</h4>
+            <h4>Add More Symptoms</h4>
             <div class="row">
                 <input type="text" id="addTextInput"
                        placeholder="e.g. I also have chills and sweating">
@@ -286,7 +522,7 @@
 
         <!-- Diagnosis complete -->
         <div class="complete-box" id="completeBox" style="display:none;">
-            <h3>✅ Diagnosis Complete</h3>
+            <h3>Diagnosis Complete</h3>
             <p id="stopReason"></p>
             <p id="questionsAsked"></p>
             <button class="primary" onclick="resetApp()">Start Again</button>
@@ -296,6 +532,10 @@
     <div class="error" id="errorBox"></div>
 
 </div>
+
+<footer>
+    NirogSetu Healthcare AI Platform
+</footer>
 
 <script>
 
@@ -403,7 +643,7 @@ async function addMoreSymptoms() {
     if (!text) return;
 
     const noticeEl = document.getElementById("addedNotice");
-    noticeEl.textContent = "Adding…";
+    noticeEl.textContent = "Adding...";
 
     try {
         const response = await fetch("/predict_interactive/add_text", {

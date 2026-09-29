@@ -1,5 +1,5 @@
 """
-app/main.py — Multilingual Disease Prediction API with Interactive Diagnosis
+app/main.py - NirogSetu Multilingual Disease Prediction API with Interactive Diagnosis
 Supports English, Hindi, and Punjabi with native language models
 Includes sequential symptom elicitation for interactive diagnosis
 """
@@ -46,7 +46,7 @@ async def lifespan(app: FastAPI):
         "symptom_list": joblib.load(os.path.join(MODEL_DIR, "symptom_list.pkl")),
         "metadata": json.load(open(os.path.join(MODEL_DIR, "metadata.json")))
     }
-    logger.info(f"✅ English model loaded: {app.state.models['en']['metadata']['n_diseases']} diseases")
+    logger.info(f"[SUCCESS] English model loaded: {app.state.models['en']['metadata']['n_diseases']} diseases")
     
     # For backward compatibility with interactive diagnosis, set these at app.state level
     app.state.model = app.state.models["en"]["model"]
@@ -62,9 +62,9 @@ async def lifespan(app: FastAPI):
             "symptom_list": joblib.load(os.path.join(MODEL_DIR, "hindi", "symptom_list.pkl")),
             "metadata": json.load(open(os.path.join(MODEL_DIR, "hindi", "metadata.json"), encoding='utf-8'))
         }
-        logger.info(f"✅ Hindi model loaded: {app.state.models['hi']['metadata']['n_diseases']} diseases")
+        logger.info(f"[SUCCESS] Hindi model loaded: {app.state.models['hi']['metadata']['n_diseases']} diseases")
     except FileNotFoundError:
-        logger.warning("⚠️  Hindi model not found. Run train_hindi.py first.")
+        logger.warning("[WARNING] Hindi model not found. Run train_hindi.py first.")
         app.state.models["hi"] = None
     
     # Punjabi model
@@ -75,9 +75,9 @@ async def lifespan(app: FastAPI):
             "symptom_list": joblib.load(os.path.join(MODEL_DIR, "punjabi", "symptom_list.pkl")),
             "metadata": json.load(open(os.path.join(MODEL_DIR, "punjabi", "metadata.json"), encoding='utf-8'))
         }
-        logger.info(f"✅ Punjabi model loaded: {app.state.models['pa']['metadata']['n_diseases']} diseases")
+        logger.info(f"[SUCCESS] Punjabi model loaded: {app.state.models['pa']['metadata']['n_diseases']} diseases")
     except FileNotFoundError:
-        logger.warning("⚠️  Punjabi model not found. Run train_punjabi.py first.")
+        logger.warning("[WARNING] Punjabi model not found. Run train_punjabi.py first.")
         app.state.models["pa"] = None
     
     yield
@@ -87,7 +87,7 @@ async def lifespan(app: FastAPI):
 # APP
 # ─────────────────────────────────────────────────────────────
 app = FastAPI(
-    title="Multilingual Disease Predictor API with Interactive Diagnosis",
+    title="NirogSetu Multilingual Disease Predictor API with Interactive Diagnosis",
     description="Disease prediction in English, Hindi (हिन्दी), and Punjabi (ਪੰਜਾਬੀ) with sequential symptom elicitation",
     version="2.0.0",
     lifespan=lifespan
@@ -108,7 +108,7 @@ def detect_language(text: str) -> str:
     """Detect language from text. Returns 'en', 'hi', or 'pa'."""
     try:
         lang = detect(text)
-        if lang in ['hi', 'mr', 'ne']:  # Devanagari-script languages → treat as Hindi
+        if lang in ['hi', 'mr', 'ne']:  # Devanagari-script languages -> treat as Hindi
             return 'hi'
         elif lang in ['pa']:
             return 'pa'
@@ -189,7 +189,7 @@ class PredictResponse(BaseModel):
 
 class InteractiveStartRequest(BaseModel):
     text: str
-    language: Optional[str] = None  # ← NEW: "en", "hi", "pa", or None for auto-detect
+    language: Optional[str] = None  # NEW: "en", "hi", "pa", or None for auto-detect
 
     @field_validator("text")
     @classmethod
@@ -252,7 +252,7 @@ class InteractiveAddTextRequest(BaseModel):
 @app.get("/")
 def root():
     return {
-        "name": "Multilingual Disease Predictor API with Interactive Diagnosis",
+        "name": "NirogSetu Multilingual Disease Predictor API with Interactive Diagnosis",
         "version": "2.0.0",
         "languages": ["English", "हिन्दी (Hindi)", "ਪੰਜਾਬੀ (Punjabi)"],
         "features": ["Batch prediction", "Interactive diagnosis", "Multilingual support"],
@@ -472,82 +472,185 @@ def interactive_demo_page():
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Interactive Disease Diagnosis</title>
+    <title>NirogSetu - Interactive Disease Diagnosis</title>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ns-bg: #f8fafc;
+            --ns-surface: #ffffff;
+            --ns-surface-subtle: #f1f5f9;
+            --ns-border: #1e293b;
+            --ns-border-width: 2px;
+            --ns-radius: 10px;
+            --ns-radius-sm: 6px;
+            --ns-shadow-sm: 2px 2px 0px #1e293b;
+            --ns-shadow-md: 3px 3px 0px #1e293b;
+            --ns-shadow-lg: 5px 5px 0px #1e293b;
+            --ns-primary: #0d9488;
+            --ns-primary-hover: #0f766e;
+            --ns-secondary: #059669;
+            --ns-text: #0f172a;
+            --ns-text-muted: #64748b;
+            --ns-accent: #0284c7;
+            --ns-accent-light: #e0f2fe;
+            --ns-danger: #dc2626;
+            --ns-warning-light: #fffbeb;
+            --ns-success-light: #f0fdf4;
+            --ns-font-sans: 'Inter', -apple-system, sans-serif;
+            --ns-transition: all 150ms ease-in-out;
+        }
+        * { box-sizing: border-box; }
         body {
-            font-family: Arial, sans-serif;
+            font-family: var(--ns-font-sans);
             max-width: 800px;
-            margin: 50px auto;
+            margin: 30px auto;
             padding: 20px;
-            background: #f5f5f5;
+            background: var(--ns-bg);
+            color: var(--ns-text);
         }
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background: var(--ns-primary);
+            border: var(--ns-border-width) solid var(--ns-border);
+            border-radius: var(--ns-radius-sm);
+            box-shadow: var(--ns-shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .brand-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--ns-text);
+            margin: 0;
+        }
+        .brand-title span { color: var(--ns-primary); }
         .container {
-            background: white;
+            background: var(--ns-surface);
             padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: var(--ns-radius);
+            border: var(--ns-border-width) solid var(--ns-border);
+            box-shadow: var(--ns-shadow-lg);
         }
-        h1 { color: #2c3e50; }
+        h1 { color: var(--ns-text); font-size: 24px; font-weight: 800; margin: 0 0 10px 0; text-align: center; }
+        p.subtitle { text-align: center; color: var(--ns-text-muted); margin-bottom: 24px; font-size: 14px; font-weight: 500; }
         .step { margin: 20px 0; }
+        .step h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
         .predictions {
-            background: #e8f4f8;
-            padding: 15px;
-            border-radius: 5px;
+            background: var(--ns-surface-subtle);
+            padding: 16px;
+            border-radius: var(--ns-radius-sm);
+            border: var(--ns-border-width) solid var(--ns-border);
             margin: 15px 0;
+            box-shadow: var(--ns-shadow-sm);
         }
         .disease {
-            padding: 10px;
-            margin: 5px 0;
-            background: white;
-            border-left: 4px solid #3498db;
+            padding: 12px 14px;
+            margin: 8px 0;
+            background: var(--ns-surface);
+            border: var(--ns-border-width) solid var(--ns-border);
+            border-radius: var(--ns-radius-sm);
+            box-shadow: var(--ns-shadow-sm);
+            font-size: 14px;
         }
         .question {
-            background: #fff3cd;
+            background: var(--ns-warning-light);
             padding: 20px;
-            border-radius: 5px;
+            border-radius: var(--ns-radius-sm);
+            border: var(--ns-border-width) solid var(--ns-border);
+            box-shadow: var(--ns-shadow-md);
             margin: 20px 0;
-            font-size: 18px;
+            font-size: 17px;
+            font-weight: 600;
         }
         button {
-            padding: 12px 30px;
-            margin: 10px 5px;
-            font-size: 16px;
-            border: none;
-            border-radius: 5px;
+            padding: 12px 24px;
+            margin: 8px 4px;
+            font-size: 15px;
+            font-family: inherit;
+            font-weight: 700;
+            border: var(--ns-border-width) solid var(--ns-border);
+            border-radius: var(--ns-radius-sm);
+            box-shadow: var(--ns-shadow-md);
             cursor: pointer;
+            min-height: 44px;
+            transition: var(--ns-transition);
         }
-        .btn-yes { background: #28a745; color: white; }
-        .btn-no { background: #dc3545; color: white; }
-        .btn-start { background: #007bff; color: white; }
-        .btn-add { background: #6f42c1; color: white; }
+        button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px var(--ns-border); }
+        button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ns-border); }
+        .btn-yes { background: var(--ns-secondary); color: white; }
+        .btn-no { background: var(--ns-danger); color: white; }
+        .btn-start { background: var(--ns-primary); color: white; }
+        .btn-add { background: var(--ns-accent); color: white; }
         input, select {
             width: 100%;
-            padding: 10px;
-            font-size: 16px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
+            padding: 12px 14px;
+            font-size: 15px;
+            font-family: inherit;
+            border: var(--ns-border-width) solid var(--ns-border);
+            border-radius: var(--ns-radius-sm);
+            box-shadow: var(--ns-shadow-sm);
             box-sizing: border-box;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            min-height: 44px;
+            background: var(--ns-surface);
+            color: var(--ns-text);
         }
-        .complete { background: #d4edda; padding: 20px; border-radius: 5px; margin: 20px 0; }
-        .add-text-box { background: #f0e6ff; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        input:focus, select:focus { outline: none; border-color: var(--ns-primary); box-shadow: var(--ns-shadow-md); }
+        .complete {
+            background: var(--ns-success-light);
+            padding: 20px;
+            border-radius: var(--ns-radius-sm);
+            border: var(--ns-border-width) solid var(--ns-border);
+            box-shadow: var(--ns-shadow-md);
+            margin: 20px 0;
+        }
+        .add-text-box {
+            background: var(--ns-accent-light);
+            padding: 16px;
+            border-radius: var(--ns-radius-sm);
+            border: var(--ns-border-width) solid var(--ns-border);
+            box-shadow: var(--ns-shadow-sm);
+            margin: 20px 0;
+        }
         .lang-badge {
             display: inline-block;
-            background: #17a2b8;
-            color: white;
-            border-radius: 4px;
+            background: var(--ns-accent-light);
+            color: var(--ns-accent);
+            border: var(--ns-border-width) solid var(--ns-border);
+            border-radius: var(--ns-radius-sm);
             padding: 2px 10px;
-            font-size: 13px;
+            font-size: 12px;
+            font-weight: 700;
             margin-left: 8px;
             vertical-align: middle;
         }
     </style>
 </head>
 <body>
+    <div class="brand-header">
+        <div class="brand-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </div>
+        <h2 class="brand-title">Nirog<span>Setu</span></h2>
+    </div>
     <div class="container">
-        <h1>🏥 Interactive Disease Diagnosis</h1>
-        <p>Describe your symptoms in English, Hindi, or Punjabi. Follow-up questions will appear in the same language.</p>
+        <h1>Interactive Disease Diagnosis</h1>
+        <p class="subtitle">Describe your symptoms in English, Hindi, or Punjabi. Follow-up questions will appear in the same language.</p>
 
         <div id="step1" class="step">
             <h3>Step 1: Choose language &amp; describe symptoms</h3>
@@ -570,18 +673,18 @@ def interactive_demo_page():
                 <strong>Add More Symptoms:</strong>
                 <input type="text" id="addTextInput"
                     placeholder="Describe additional symptoms in the same language...">
-                <button class="btn-add" onclick="addMoreSymptoms()">➕ Add Symptoms</button>
+                <button class="btn-add" onclick="addMoreSymptoms()">Add Symptoms</button>
             </div>
 
             <div id="questionBox" class="question" style="display:none;">
                 <strong>Question:</strong>
                 <p id="questionText"></p>
-                <button class="btn-yes" onclick="answerQuestion(true)">✓ Yes</button>
-                <button class="btn-no" onclick="answerQuestion(false)">✗ No</button>
+                <button class="btn-yes" onclick="answerQuestion(true)">Yes</button>
+                <button class="btn-no" onclick="answerQuestion(false)">No</button>
             </div>
 
             <div id="complete" class="complete" style="display:none;">
-                <h3>✅ Diagnosis Complete</h3>
+                <h3>Diagnosis Complete</h3>
                 <p id="stopReason"></p>
                 <p id="questionsAsked"></p>
                 <button class="btn-start" onclick="location.reload()">Start New Diagnosis</button>
@@ -647,7 +750,7 @@ def interactive_demo_page():
             const predictions = data.updated_predictions;
             let html = '';
             predictions.forEach(p => {
-                html += `<div class="disease"><strong>${p.rank}. ${p.disease}</strong> — ${p.confidence}% confidence</div>`;
+                html += `<div class="disease"><strong>${p.rank}. ${p.disease}</strong> - ${p.confidence}% confidence</div>`;
             });
             document.getElementById('predictions').innerHTML = html;
         }
@@ -656,7 +759,7 @@ def interactive_demo_page():
             const predictions = data.current_predictions || data.final_predictions;
             let html = '';
             predictions.forEach(p => {
-                html += `<div class="disease"><strong>${p.rank}. ${p.disease}</strong> — ${p.confidence}% confidence</div>`;
+                html += `<div class="disease"><strong>${p.rank}. ${p.disease}</strong> - ${p.confidence}% confidence</div>`;
             });
             document.getElementById('predictions').innerHTML = html;
 

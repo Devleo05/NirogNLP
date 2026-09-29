@@ -1,15 +1,15 @@
 """
-empirical_results.py  —  Full Empirical Results Dashboard
+empirical_results.py - Full Empirical Results Dashboard
 ══════════════════════════════════════════════════════════
-Covers all result categories for the Nabha Rural Healthcare AI System:
+Covers all result categories for the NirogSetu Healthcare AI System:
 
-  SECTION A  —  Model Comparison          (real data from metadata.json)
-  SECTION B  —  Classification Report     (real if class_report in metadata, else simulated)
-  SECTION C  —  Top-K Accuracy            (real if topk_accuracy saved, else estimated)
-  SECTION D  —  Active Learning / Chatbot (simulated — replace with real session logs)
-  SECTION E  —  Multilinguality           (real if lang models trained, else projected)
-  SECTION F  —  System-Level Metrics      (targets / benchmarks)
-  SECTION G  —  Dataset Catalogue         (disease categories, feature importances)
+  SECTION A - Model Comparison          (real data from metadata.json)
+  SECTION B - Classification Report     (real if class_report in metadata, else simulated)
+  SECTION C - Top-K Accuracy            (real if topk_accuracy saved, else estimated)
+  SECTION D - Active Learning / Chatbot (simulated - replace with real session logs)
+  SECTION E - Multilinguality           (real if lang models trained, else projected)
+  SECTION F - System-Level Metrics      (targets / benchmarks)
+  SECTION G - Dataset Catalogue         (disease categories, feature importances)
 
 Files read  (place in same folder as this script OR set BASE_DIR below):
   REQUIRED:  metadata.json  disease_list.json  symptom_list.pkl  label_encoder.pkl
@@ -818,7 +818,7 @@ def build_all_figures(meta, diseases, symptoms, le,
     total_h    = n_charts*ROW_H + n_divs*0.85 + 1.5
 
     fig = plt.figure(figsize=(FIG_W, total_h), facecolor=BG)
-    fig.suptitle("NABHA RURAL HEALTHCARE AI  ·  COMPLETE EMPIRICAL RESULTS",
+    fig.suptitle("NirogSetu Rural Healthcare AI  ·  COMPLETE EMPIRICAL RESULTS",
                  color=TEXT, fontsize=16, fontweight="bold",
                  fontfamily="monospace", y=1-0.5/total_h)
 
@@ -854,7 +854,7 @@ def console_report(meta, lang_results, topk_data):
     res  = meta["results"]; best = meta["best_model"]
     rand = 100/meta["n_diseases"]
     print("\n"+"═"*68)
-    print("  NABHA RURAL HEALTHCARE AI  —  EMPIRICAL RESULTS SUMMARY")
+    print("  NIROGSETU HEALTHCARE AI - EMPIRICAL RESULTS SUMMARY")
     print("═"*68)
     print(f"\n  Dataset : {meta['data_source']}")
     print(f"  Classes : {meta['n_diseases']} diseases · {meta['n_symptoms']} symptoms")
@@ -952,7 +952,7 @@ def export_html(png_path, out_path, meta, diseases, symptoms, lang_results, topk
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nabha Healthcare AI — Empirical Results</title>
+<title>NirogSetu Healthcare AI - Empirical Results</title>
 <style>
 :root{{--bg:#0a0a0f;--s:#111118;--s2:#18181f;--b:#2a2a38;
        --t:#e8e8f0;--m:#6b6b82;--c:#00e5ff;--p:#7c3aed;
@@ -1014,9 +1014,9 @@ footer{{margin-top:64px;padding-top:22px;border-top:1px solid var(--b);
 <body>
 
 <header>
-  <h1>Nabha Rural Healthcare AI<br><span>Complete Empirical Results</span></h1>
+  <h1>NirogSetu Healthcare AI<br><span>Complete Empirical Results</span></h1>
   <p class="sub">
-    Nabha Civil Hospital · 173 villages · 11 of 23 sanctioned doctors · Only 31% rural households have internet<br>
+    NirogSetu Civil Hospital · 173 villages · 11 of 23 sanctioned doctors · Only 31% rural households have internet<br>
     AI-powered multilingual symptom checker with active-learning chatbot, offline-first architecture, and video/voice telemedicine.
   </p>
   <div class="badges">
@@ -1100,7 +1100,7 @@ footer{{margin-top:64px;padding-top:22px;border-top:1px solid var(--b);
 <div class="card"><div class="ct">All {len(symptoms)} Symptom Features</div><div class="tags">{symptom_tags}</div></div>
 
 <footer>
-  <span>NABHA RURAL HEALTHCARE AI · EMPIRICAL RESULTS</span>
+  <span>NIROGSETU HEALTHCARE AI · EMPIRICAL RESULTS</span>
   <span>{best} · {best_acc:.2f}% · {meta["n_diseases"]} classes · 3 langs · active learning · offline-first</span>
 </footer>
 </body></html>"""

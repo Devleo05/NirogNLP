@@ -1,8 +1,8 @@
-# NABHAMODEL: Multilingual Disease Prediction & Clinical Decision Support System
+# NirogSetu: Multilingual Disease Prediction & Clinical Decision Support System
 
-NABHAMODEL is a clinical decision support API designed to predict potential diseases from natural-language symptom descriptions across **English**, **Hindi (हिन्दी)**, and **Punjabi (ਪੰਜਾਬੀ)**. 
+NirogSetu is a clinical decision support API designed to predict potential diseases from natural-language symptom descriptions across **English**, **Hindi (हिन्दी)**, and **Punjabi (ਪੰਜਾਬੀ)**. 
 
-Unlike traditional healthcare platforms that rely on runtime machine translation, NABHAMODEL implements **native language machine learning models** trained directly on language-specific clinical datasets. The system features both batch prediction capabilities and an **active sequential symptom elicitation engine** based on Shannon entropy information gain to conduct interactive follow-up diagnostic questioning.
+Unlike traditional healthcare platforms that rely on runtime machine translation, NirogSetu implements **native language machine learning models** trained directly on language-specific clinical datasets. The system features both batch prediction capabilities and an **active sequential symptom elicitation engine** based on Shannon entropy information gain to conduct interactive follow-up diagnostic questioning.
 
 ---
 
@@ -162,8 +162,8 @@ Each language model is trained on independent native datasets:
 
 1. Clone the repository and navigate to the project directory:
    ```bash
-   git clone https://github.com/killerx1411/NABHAMODEL.git
-   cd NABHAMODEL
+   git clone https://github.com/Devleo05/NirogSetu.git
+   cd NirogSetu
    ```
 
 2. Create and activate a Python virtual environment:
@@ -178,6 +178,24 @@ Each language model is trained on independent native datasets:
    ```
 
 ---
+
+## Setup & Run
+
+1. Ensure you are in the virtual environment (see Installation).
+2. Install required dependencies (already done).
+3. (Optional) Install Jinja2 and the correct NumPy version:
+   ```bash
+   pip install jinja2 'numpy==1.24.3'
+   ```
+4. Start the FastAPI server:
+   ```bash
+   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+   ```
+5. Open your browser to:
+   - API docs: http://localhost:8000/docs
+   - Interactive UI: http://localhost:8000/predict_interactive/demo
+
+You can also run the Docker container (see Docker Deployment section).
 
 ## Data Preparation & Training
 
@@ -357,12 +375,12 @@ To build and run the application container using Docker:
 
 1. Build the Docker image:
    ```bash
-   docker build -t nabhamodel .
+   docker build -t nirogsetu .
    ```
 
 2. Run the container on port 8000:
    ```bash
-   docker run -p 8000:8000 nabhamodel
+   docker run -p 8000:8000 nirogsetu
    ```
 
 3. Test the containerized API:
