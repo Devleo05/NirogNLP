@@ -1,4 +1,4 @@
-#!/Users/bhuvana/Documents/Projects/NirogNLP/.venv/bin/python3
+#!/Users/bhuvana/Documents/Projects/NirogNLP/.venv/bin/python
 # -*- coding: utf-8 -*-
 import re
 import sys

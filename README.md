@@ -157,6 +157,7 @@ Each language model is trained on independent native datasets:
 ### Prerequisites
 - Python 3.11+
 - Virtual environment tool (`venv` or `conda`)
+- macOS users: Homebrew and the `libomp` formula (`brew install libomp`)
 
 ### Installation
 
@@ -177,21 +178,22 @@ Each language model is trained on independent native datasets:
    pip install -r requirements.txt
    ```
 
+  On macOS, install the OpenMP runtime required by XGBoost first:
+  ```bash
+  brew install libomp
+  ```
+
 ---
 
 ## Setup & Run
 
 1. Ensure you are in the virtual environment (see Installation).
 2. Install required dependencies (already done).
-3. (Optional) Install Jinja2 and the correct NumPy version:
-   ```bash
-   pip install jinja2 'numpy==1.24.3'
-   ```
-4. Start the FastAPI server:
+3. Start the FastAPI server:
    ```bash
    uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
    ```
-5. Open your browser to:
+4. Open your browser to:
    - API docs: http://localhost:8000/docs
    - Interactive UI: http://localhost:8000/predict_interactive/demo
 
